@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "graphql:report": "node scripts/graphql-report.mjs",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore"
   },
   "dependencies": {
@@ -16,8 +17,11 @@
     "@fortawesome/free-regular-svg-icons": "^6.5.1",
     "@fortawesome/free-solid-svg-icons": "^6.5.1",
     "@fortawesome/vue-fontawesome": "^3.0.5",
+    "@tsparticles/engine": "^4.6.0",
+    "@tsparticles/preset-ambient": "^4.6.0",
     "axios": "^1.6.7",
-    "caniuse-lite": "^1.0.30001709",
+    "baseline-browser-mapping": "^2.11.41",
+    "caniuse-lite": "^1.0.30001829",
     "element-plus": "^2.4.4",
     "file-saver": "^2.0.5",
     "firebase": "^10.8.0",

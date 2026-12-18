@@ -36,11 +36,12 @@
       <sideNav2 id="ShowSideNav2" class="" />
 
       <div @click="closeNav(), closeNav2()" class=" mb-10">
-        <div id="home" class="picTextHlder pb-10 border-red-600 flex flex-col md:flex-row-reverse  w-full md:h-fit md:py-20">
+        <div id="home" class="picTextHlder relative overflow-hidden pb-10 border-red-600 flex flex-col md:flex-row-reverse w-full md:h-fit md:py-20">
+          <div id="home-snow" class="absolute inset-0 z-0 pointer-events-none" style="opacity: 0.35" aria-hidden="true"></div>
           
           <!-- Image holder -->
-          <div class="image/circle relative mt-8 mx-auto w-80 h-60 lg:w-96 lg:h-72 overflow-hidden md:my-auto  border-red-600">
-            <img :src="PortPic" alt="Porfolio pic" class="absolute z-40 h-full opacity-95 ">
+          <div class="image/circle relative z-10 mt-8 mx-auto w-[calc(100vw-2rem)] max-w-96 aspect-[4/3] sm:w-96 sm:h-72 sm:max-w-none lg:w-[28rem] lg:h-[21rem] overflow-hidden md:my-auto border-red-600">
+            <img :src="PortPic" alt="Porfolio pic" class="absolute z-40 h-full w-[85%] object-contain border-red-100  left-1/2 -top-12 -translate-x-1/2 ">
           
             <div class="circle absolute h-40 w-40 z-10 right-6 top-6 rounded-full border-r-4 rotate-45"></div>
             <div class="circleOut absolute h-48 w-48 z-10 right-2 top-2 rounded-full  rotate-45"></div> 
@@ -260,7 +261,8 @@
               </Card>
           </div>
 
-
+          <div v-reveal class="projectbutton flex justify-center mb-10"></div>
+          
           <!-- service offered section -->
           <div v-reveal id="carousel" class="mt-6 h-fit  w-full my-6 ">
             <div class="my-auto flex  relative">
@@ -394,7 +396,7 @@ import sideNav2 from "../views/sideNav2.vue"
 import carousel from "../views/carousel.vue"
 import DownloadBtn from "@/views/downloadBtn.vue"
 import comments from "@/views/comments.vue";
-import PortPic from "../images/pic.png"
+import PortPic from "../images/pic.webp"
 import knoor from "../images/knoor.png"
 import whatsapp from "@/images/whatsapp.png"
 import {useStore} from "vuex"
@@ -404,6 +406,9 @@ import {db} from '@/firebase/index.js'
 import{ doc, setDoc} from 'firebase/firestore'
 import { useToast } from "primevue/usetoast";
 import {onMounted} from "vue"
+import { onBeforeUnmount } from "vue"
+import { tsParticles } from "@tsparticles/engine"
+import { loadAmbientPreset } from "@tsparticles/preset-ambient"
 
 
 
@@ -430,6 +435,24 @@ onMounted(() => {
     ShowSideNav2.style.display = "none";
   }
 });
+
+let snowContainer
+
+onMounted(async () => {
+  await loadAmbientPreset(tsParticles)
+  snowContainer = await tsParticles.load({
+    id: "home-snow",
+    options: {
+      preset: "ambient",
+      fullScreen: { enable: false },
+      interactivity: { events: { onHover: { enable: false }, onClick: { enable: false } } },
+    },
+  })
+})
+
+onBeforeUnmount(() => {
+  snowContainer?.destroy()
+})
 
 // show comment box as prompt
 const showTemplate = () => {

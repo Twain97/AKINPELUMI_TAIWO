@@ -82,10 +82,7 @@ const goToHomeSection = async (sectionId) => {
   toggleCollapse2()
 }
 
-const goToProjects = async () => {
-  await router.push('/projects')
-  toggleCollapse2()
-}
+const goToProjects = () => goToHomeSection('project')
 </script>
 
 <style scoped>

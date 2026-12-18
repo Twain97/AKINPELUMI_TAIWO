@@ -78,7 +78,7 @@ const goToHomeSection = async (sectionId) => {
   document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
 }
 
-const goToProjects = () => router.push('/projects')
+const goToProjects = () => goToHomeSection('project')
 </script>
 
 <style scoped>

@@ -1,5 +1,5 @@
 <template>
-   <div @click="downloadPdf()" id="downloadBtn" >
+   <div class="download-control">
     <div class=" flex justify-center ">
         <Toast position="top-center" group="headless" class="w-wd9 md:w-wd5 lg:w-wd3 xl:w-wd4" @close="visible = false">
             <template #container="{ message}">
@@ -24,11 +24,12 @@
     
     
     
-        <div id="btn" class=" text-xs space-x-3 py-3 px-4  flex flex-row md:text-sm lg:text-base
-         cursor-pointer rounded-full transition-all duration-500 ease-in-out hover:border-8 hover:border-blue-200  ">
-            <font-awesome-icon :icon="['fas', 'download']" class="text-lg m-auto"/>
-            <p class="m-auto font-serif">DOWNLOAD MY CV</p>
-        </div>
+        <button type="button" class="cv-download-btn" @click="downloadPdf">
+            <span class="cv-download-btn__content">
+                <font-awesome-icon :icon="['fas', 'download']" aria-hidden="true" />
+                <span class="font-serif">DOWNLOAD MY CV</span>
+            </span>
+        </button>
     </div>
 </template>
 
@@ -129,6 +130,89 @@ export default{
 
 </script>
 
-<style>
+<style scoped>
+.download-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
+.cv-download-btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    margin: 30px auto;
+    padding: 3px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 20px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.75rem;
+    line-height: 1.25;
+}
+
+.cv-download-btn::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    background: conic-gradient(
+        from 0deg,
+        rgb(175, 193, 218) 0deg,
+        rgb(11, 2, 17) 110deg,
+        rgb(175, 193, 218) 220deg,
+        rgb(11, 2, 17) 320deg,
+        rgb(175, 193, 218) 360deg
+    );
+    animation: cv-download-spin 4.5s linear infinite;
+}
+
+.cv-download-btn__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 17px;
+    background: rgb(68, 95, 131);
+    color: #fff;
+    white-space: nowrap;
+    transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.cv-download-btn:hover .cv-download-btn__content {
+    background: rgb(57, 81, 112);
+    box-shadow: 0 0 12px rgb(175 193 218 / 35%);
+}
+
+.cv-download-btn:focus-visible {
+    outline: 2px solid rgb(175, 193, 218);
+    outline-offset: 4px;
+}
+
+@keyframes cv-download-spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (min-width: 768px) {
+    .cv-download-btn { font-size: 0.875rem; }
+}
+
+@media (min-width: 1024px) {
+    .cv-download-btn { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv-download-btn::before { animation: none; }
+    .cv-download-btn__content { transition: none; }
+}
 </style>
